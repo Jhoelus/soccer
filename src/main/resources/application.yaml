@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: soccer
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sport_soccer
+    username: postgres
+    password: postgres
+
+    jpa:
+      hibernate:
+        ddl-auto: validate   # evita que Hibernate cree tablas
+
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 2
+      idle-timeout: 30000
+      max-lifetime: 1800000
+      connection-timeout: 20000
+
+    flyway:
+      enabled: true
+      locations: classpath:db/migration
+
+  server:
+    servlet:
+      context-path: /api/v1
+
+  logging:
+    level:
+      org.flywaydb: DEBUG
+
+soccer-api:
+  sportsapi:
+    url: https://apiv2.allsportsapi.com/football
+    key: efda521d2060a7e7140b5572c7547cd27f94cc0fddaeb1b45ad96470e607bf4c
+
+
+# docker run -d --name postgres-soccer -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=sport_soccer \
+# -p 5432:5432 -v postgres_data:/var/lib/postgresql/data postgres:15
